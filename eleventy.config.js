@@ -8,9 +8,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/fonts"); // self-hosted Inter -> /fonts/
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/og-image.svg": "og-image.svg" });
+  eleventyConfig.addPassthroughCopy({ "src/og-image.png": "og-image.png" });
 
   // posts = every Markdown file in src/posts/, newest first.
   eleventyConfig.addCollection("posts", (api) =>
