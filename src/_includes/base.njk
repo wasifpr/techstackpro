@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:image" content="{{ site.url }}/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title or site.title }}">
+  <meta name="twitter:description" content="{{ description or site.description }}">
+  <meta name="twitter:image" content="{{ site.url }}/og-image.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="theme-color" content="#14532d">
+  <link rel="preload" href="/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} RSS" href="/feed.xml">
+  <link rel="alternate" type="text/plain" title="llms.txt — site summary for AI search" href="/llms.txt">
+  <script>
+    // Remember visitor's light/dark choice. Runs before paint to avoid flashing.
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  {% if page.url == "/" or page.url == "/about/" or page.url == "/solutions/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","name":"{{ site.name }}","url":"{{ site.url }}","description":"{{ site.description }}","inLanguage":"en","publisher":{"@id":"{{ site.url }}/#organization"}},
+    {"@type":"Organization","@id":"{{ site.url }}/#organization","name":"{{ site.name }}","url":"{{ site.url }}","logo":"{{ site.url }}/images/logo.svg","description":"Technology news, fixes and solutions — AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity.","knowsAbout":{{ site.knowsAbout | dump | safe }}}
+  ]}
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if ogType == "article" %}<div class="progress-bar" id="progressBar" aria-hidden="true"></div>{% endif %}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="TechStackPro home"><img class="logo-mark" src="/images/logo-mark.svg" alt="" width="38" height="38">TechStack<span class="logo-pro">Pro</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog</a>
+        <a href="/solutions/"{% if page.url == "/solutions/" %} aria-current="page"{% endif %}>Solutions</a>
+        <a href="/tools/"{% if page.url == "/tools/" %} aria-current="page"{% endif %}>Tools</a>
+        <a href="/memes/"{% if page.url == "/memes/" %} aria-current="page"{% endif %}>Memes</a>
+        <a href="/game/"{% if page.url == "/game/" %} aria-current="page"{% endif %}>Game</a>
+        <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="TechStackPro home"><img class="logo-mark" src="/images/logo-mark.svg" alt="" width="38" height="38">TechStack<span class="logo-pro">Pro</span></a>
+        <p>The art of intelligent technology — enterprise IT news, practical fixes and AI automation solutions for IT teams.</p>
+      </div>
+      <div>
+        <h3>Categories</h3>
+        <ul>
+          {% for cat in site.categories %}<li><a href="/categories/{{ cat | slugify }}/">{{ cat }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">All posts</a></li>
+          <li><a href="/solutions/">Solutions</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/memes/">IT Memes</a></li>
+          <li><a href="/game/">Spot the Phish game</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal &amp; feeds</h3>
+        <ul>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="/llms.txt">llms.txt (for AI search)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">© 2026 {{ site.name }} · Some links are affiliate links — see <a href="/affiliate-disclosure/">disclosure</a>.</div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

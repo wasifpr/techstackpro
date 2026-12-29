@@ -1,0 +1,181 @@
+---
+layout: base.njk
+title: TechStackPro — Enterprise IT News, Fixes, AI 101 & Cybersecurity
+description: Latest technology news and practical solutions — AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity, plus AI 101 explainers, for modern teams.
+---
+{% set lead = collections.posts[0] %}
+{% set knowSlugs = ["microsoft-365-sign-in-loop-http-503-fix", "phishing-kit-bypasses-mfa-adds-authenticator", "fake-it-support-calls-helpdesk-mfa-reset-verification", "ransomware-readiness-checklist-small-business", "what-is-an-llm-really"] %}
+{% set mostReadSlugs = ["what-is-an-llm-really", "tokens-explained-ai-cost-context-crm", "prompting-that-works-template", "embeddings-and-rag-with-sharepoint-explained", "ai-agents-vs-chatbots-support-crm"] %}
+{% set ai101Slugs = ["what-is-an-llm-really", "tokens-explained-ai-cost-context-crm", "prompting-that-works-template", "what-is-segmentation-in-ai-and-data", "how-ai-models-are-trained", "embeddings-and-rag-with-sharepoint-explained"] %}
+
+{# ---------- 1. Slim news strip: date + latest headlines ---------- #}
+<div class="news-strip">
+  <span class="news-strip-date" id="todayLine">Latest in enterprise IT, AI &amp; cybersecurity</span>
+  <span class="news-strip-label" aria-hidden="true">Latest</span>
+  <ul class="news-ticker">
+    {% for post in collections.posts.slice(0, 3) %}
+    <li><a href="{{ post.url }}" title="{{ post.data.title }}">{{ post.data.title | shortTitle }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+
+{# ---------- 2. Compact masthead line (no big hero) ---------- #}
+<p class="masthead-line"><strong>TechStackPro</strong> — enterprise IT news, step-by-step fixes and AI solutions for busy IT teams. <a href="/blog/">Browse all articles →</a></p>
+
+{# ---------- 3. Lead story + Things you should know ---------- #}
+<div class="lead-grid">
+  <article class="lead-story">
+    <img class="lead-thumb" src="/images/{{ lead.data.category | categoryIcon }}" alt="" aria-hidden="true" width="96" height="96">
+    <span class="tag">{{ lead.data.category }}</span>
+    <span class="lead-kicker">Lead story</span>
+    <h1><a href="{{ lead.url }}">{{ lead.data.title }}</a></h1>
+    <p class="lead-summary">{{ lead.data.answer or lead.data.description }}</p>
+    <p class="meta">{{ lead.date | readableDate }} · {{ lead.data.readingTime or "5 min read" }} · TechStackPro Editorial</p>
+    <p><a class="btn" href="{{ lead.url }}">Read the full story →</a></p>
+  </article>
+
+  <aside class="know-rail" aria-labelledby="know-title">
+    <h2 id="know-title" class="rail-title">Things you should know</h2>
+    <ul class="know-list">
+      {% for slug in knowSlugs %}
+        {% for post in collections.posts %}
+          {% if post.fileSlug == slug %}
+      <li>
+        <span class="know-marker" aria-hidden="true">▸</span>
+        <div>
+          <span class="know-cat">{{ post.data.category }}</span>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+        </div>
+      </li>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+
+<!-- AdSense slot: homepage leaderboard below lead story. Paste AdSense ad unit code inside the div below when approved. -->
+<div class="ad-slot" data-ad-slot="home-leaderboard" aria-hidden="true"></div>
+
+{# ---------- 4 + 5. Latest articles (main) + sidebar ---------- #}
+<div class="content-grid">
+  <section class="latest-col" aria-labelledby="latest">
+    <h2 id="latest">Latest articles</h2>
+    <p class="section-sub">New fixes, news and explainers — newest first.</p>
+    <div class="index-list">
+      {% for post in collections.posts.slice(1, 10) %}
+      <article class="card">
+        <img class="card-thumb" src="/images/{{ post.data.category | categoryIcon }}" alt="" aria-hidden="true" width="56" height="56" loading="lazy">
+        <span class="tag">{{ post.data.category }}</span>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.description }}</p>
+        <p class="meta">{{ post.date | readableDate }} · {{ post.data.readingTime or "5 min read" }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p><a href="/blog/"><strong>All articles →</strong></a></p>
+
+    <!-- AdSense slot: homepage in-feed below latest articles. Paste AdSense ad unit code inside the div below when approved. -->
+    <div class="ad-slot" data-ad-slot="home-infeed" aria-hidden="true"></div>
+  </section>
+
+  <aside class="sidebar" aria-label="Most read, categories, tools and newsletter">
+    <div class="side-box">
+      <h2 class="rail-title">Most read</h2>
+      <ol class="most-read">
+        {% for slug in mostReadSlugs %}
+          {% for post in collections.posts %}
+            {% if post.fileSlug == slug %}
+        <li><a href="{{ post.url }}">{{ post.data.title }}</a><span class="know-cat">{{ post.data.category }}</span></li>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </ol>
+    </div>
+
+    <!-- AdSense slot: homepage sidebar. Paste AdSense ad unit code inside the div below when approved. -->
+    <div class="ad-slot" data-ad-slot="home-sidebar" aria-hidden="true"></div>
+
+    <div class="side-box">
+      <h2 class="rail-title">Categories</h2>
+      <ul class="side-links">
+        {% for cat in site.categories %}
+        <li><a href="/categories/{{ cat | slugify }}/">{{ cat }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="side-box side-tools">
+      <h2 class="rail-title">Tools we use</h2>
+      <p>The automation, AI and enterprise tools behind these guides — with honest notes on each.</p>
+      <p><a href="/tools/"><strong>See the tools →</strong></a></p>
+    </div>
+
+    <div class="side-box side-newsletter">
+      <h2 class="rail-title">One practical IT fix, every week</h2>
+      <p>A short, useful troubleshooting or AI automation tip by email. No spam.</p>
+      <!-- TODO: replace action="#" with your email provider form URL (e.g. Buttondown, Mailchimp, ConvertKit) -->
+      <form action="#" method="post">
+        <label class="small" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" placeholder="you@company.com" required>
+        <button type="submit">Subscribe free</button>
+      </form>
+    </div>
+  </aside>
+</div>
+
+{# ---------- 6. AI 101 chapter strip ---------- #}
+<section aria-labelledby="ai101">
+  <h2 id="ai101">AI 101 — start here</h2>
+  <p class="section-sub">AI concepts in plain English, in learning order. Start at the top and work down.</p>
+  <ol class="ai101-strip">
+    {% for slug in ai101Slugs %}
+      {% set stepNo = loop.index %}
+      {% for post in collections.posts %}
+        {% if post.fileSlug == slug %}
+    <li>
+      <span class="ai101-step">Step {{ stepNo }}</span>
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      <p>{{ post.data.description }}</p>
+    </li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </ol>
+  <p><a href="/categories/ai-101/"><strong>All AI 101 articles →</strong></a></p>
+</section>
+
+<!-- AdSense slot: homepage between AI 101 and categories. Paste AdSense ad unit code inside the div below when approved. -->
+<div class="ad-slot" data-ad-slot="home-midpage" aria-hidden="true"></div>
+
+
+<section aria-labelledby="break">
+  <h2 id="break">Take a break</h2>
+  <div class="break-strip">
+    <a class="break-card" href="/memes/"><h3>IT Memes</h3><p>IT life, helpdesk truth and ethical hacking humour. New memes every week — share with your team.</p></a>
+    <a class="break-card" href="/game/"><h3>Spot the Phish — the game</h3><p>10 messages: phish or legit? Instant red-flag feedback and your cyber rank. Two minutes, no sign-up.</p></a>
+  </div>
+</section>
+
+{# ---------- 7. Categories + solutions + tools teaser ---------- #}
+<section aria-labelledby="cats">
+  <h2 id="cats">Browse by topic</h2>
+  <p class="section-sub">Pick your topic. Every guide is written for busy teams — cause, fix, and how to stop it happening again.</p>
+  <div class="grid">
+    <article class="card"><img class="cat-icon" src="/images/icon-it-support.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/it-support-and-infrastructure/">IT Support &amp; Infrastructure</a></h3><p>Information technology support, systems, devices and everyday ticket fixes that actually work.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-ai-automation.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/ai-and-automation/">AI &amp; Automation</a></h3><p>Gemini, n8n, Make.com and LLM workflows that remove repetitive work.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-enterprise-crm.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/enterprise-crm-and-business-applications/">Enterprise CRM &amp; Business Applications</a></h3><p>CRM, ERP and the business systems teams run on — users, roles, permissions and adoption, explained simply.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-data-analytics.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/data-and-analytics/">Data &amp; Analytics</a></h3><p>Reporting, dashboards, data pipelines and analytics troubleshooting.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-workplace-technology.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/workplace-technology/">Workplace Technology</a></h3><p>Email, collaboration, productivity apps and the digital workplace, administered well.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-ai-101.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/ai-101/">AI 101</a></h3><p>LLMs, tokens, models and prompting in plain English.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-cybersecurity.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/categories/cybersecurity/">Cybersecurity</a></h3><p>Phishing, MFA, ransomware and account protection for real teams.</p></article>
+    <article class="card"><img class="cat-icon" src="/images/icon-tools-fun.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy"><h3><a href="/tools/">Tools, Memes &amp; Game</a></h3><p>The tools behind the guides, plus <a href="/memes/">IT memes</a> and the <a href="/game/">Spot the Phish game</a> for a two-minute break.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="work">
+  <h2 id="work">Explore solutions</h2>
+  <p class="section-sub">Topic areas covered by TechStackPro — AI, enterprise CRM, data, IT support, workplace technology and cybersecurity, explained practically.</p>
+  {% include "work-cards.njk" %}
+  <p style="margin-top:18px"><a href="/solutions/"><strong>All solution areas →</strong></a> &nbsp;·&nbsp; <a href="/tools/"><strong>Tools we use →</strong></a></p>
+</section>

@@ -1,0 +1,89 @@
+---
+layout: base.njk
+ogType: article
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> › <a href="/blog/">Blog</a> ›
+  <a href="/categories/{{ category | slugify }}/">{{ category }}</a>
+</nav>
+<article class="post">
+  <div class="post-head">
+  <p class="post-meta"><a class="tag" href="/categories/{{ category | slugify }}/">{{ category }}</a>
+  · {{ page.date | readableDate }}{% if updated %} · Updated {{ updated | readableDate }}{% endif %} · {{ readingTime or "5 min read" }}</p>
+  <h1>{{ title }}</h1>
+  <p class="post-lede">{{ description }}</p>
+  <p class="post-author">By <a href="/about/">{{ site.author }}</a></p>
+
+  {% if answer %}
+  <div class="answer-first">
+    <span class="answer-label">⚡ Answer first</span>
+    <p>{{ answer }}</p>
+  </div>
+  {% endif %}
+  </div><!-- /.post-head -->
+
+  <div class="post-columns">
+    <aside class="post-side">
+      <nav class="toc" id="toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol id="tocList"></ol>
+      </nav>
+      <img class="post-side-icon" src="/images/{{ category | categoryIcon }}" alt="" aria-hidden="true" width="72" height="72" loading="lazy">
+    </aside>
+
+    <div class="post-main">
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+
+  <div class="share-row">
+    <span>Share:</span>
+    <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ (site.url + page.url) | urlEncode }}" rel="noopener" target="_blank">LinkedIn</a>
+    <a class="share-btn" href="https://twitter.com/intent/tweet?text={{ title | urlEncode }}&amp;url={{ (site.url + page.url) | urlEncode }}" rel="noopener" target="_blank">X</a>
+    <a class="share-btn" href="https://wa.me/?text={{ (title + ' ' + site.url + page.url) | urlEncode }}" rel="noopener" target="_blank">WhatsApp</a>
+    <button class="share-btn" id="copyLinkBtn" type="button">Copy link</button>
+  </div>
+
+  <aside class="author-box">
+    <div class="avatar" aria-hidden="true">TP</div>
+    <div>
+      <strong>About TechStackPro</strong>
+      <p>TechStackPro publishes technology news, practical fixes and solutions — AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity, updated twice weekly. <a href="/solutions/">Explore solutions</a> · <a href="/blog/">All guides</a></p>
+    </div>
+  </aside>
+    </div><!-- /.post-main -->
+  </div><!-- /.post-columns -->
+</article>
+
+<section class="related" aria-labelledby="related">
+  <h2 id="related">Related guides</h2>
+  <div class="grid">
+    {% for post in collections.posts | relatedPosts(page.url, category) %}
+    <article class="card">
+      <img class="card-thumb" src="/images/{{ post.data.category | categoryIcon }}" alt="" aria-hidden="true" width="48" height="48" loading="lazy">
+      <span class="tag">{{ post.data.category }}</span>
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      <p>{{ post.data.description }}</p>
+      <p class="meta">{{ post.date | readableDate }} · {{ post.data.readingTime or "5 min read" }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a href="/blog/">← All posts</a></p>
+</section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | dump | safe }},"description":{{ description | dump | safe }},"datePublished":"{{ page.date | isoDate }}","dateModified":"{{ (updated or page.date) | isoDate }}","inLanguage":"en","articleSection":{{ category | dump | safe }},"image":"{{ site.url }}/og-image.svg","author":{"@type":"Organization","@id":"{{ site.url }}/#organization","name":"{{ site.author }}","url":"{{ site.url }}/about/"},"publisher":{"@type":"Organization","name":"{{ site.name }}","url":"{{ site.url }}"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Blog","item":"{{ site.url }}/blog/"},{"@type":"ListItem","position":3,"name":{{ category | dump | safe }},"item":"{{ site.url }}/categories/{{ category | slugify }}/"},{"@type":"ListItem","position":4,"name":{{ title | dump | safe }},"item":"{{ site.url }}{{ page.url }}"}]}
+</script>
+{% if faq %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for item in faq %}{"@type":"Question","name":{{ item.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endif %}
+{% if howto %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":{{ title | dump | safe }},"description":{{ description | dump | safe }},"step":[{% for s in howto %}{"@type":"HowToStep","position":{{ loop.index }},"name":{{ s.name | dump | safe }},"text":{{ s.text | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endif %}

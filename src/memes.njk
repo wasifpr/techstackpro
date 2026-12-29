@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: "IT Memes — Helpdesk, Office Life & Ethical Hacking Humour | TechStackPro"
+description: "Original IT memes about office life, helpdesk tickets, coffee-fuelled debugging, temporary fixes, passwords, phishing awareness and ethical hacking. New memes every week — share with your team."
+permalink: /memes/
+---
+<div class="page wide">
+  <span class="eyebrow">Take a break</span>
+  <h1>IT Memes</h1>
+  <p class="lead">IT life, helpdesk truth and ethical hacking humour — original, clean and safe to share with your team. <strong>New memes every week.</strong></p>
+  <p>Enjoying these? Test yourself with our <a href="/game/"><strong>Spot the Phish game</strong></a> or read the serious side in <a href="/categories/cybersecurity/">Cybersecurity</a>.</p>
+  <div class="meme-grid">
+  {% for meme in memes %}
+    <article class="meme-card" id="{{ meme.id }}">
+      <span class="meme-tag">{{ meme.tag }}</span>
+      <p class="meme-setup">{{ meme.setup }}</p>
+      <p class="meme-punch">{{ meme.punch }}</p>
+      <div class="meme-share" aria-label="Share this meme">
+        <span>Share:</span>
+        <a href="https://wa.me/?text={{ (meme.setup + ' ' + meme.punch + ' — via TechStackPro https://techstackpro.in/memes/#' + meme.id) | urlEncode }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?text={{ (meme.setup + ' ' + meme.punch) | urlEncode }}&url={{ ('https://techstackpro.in/memes/#' + meme.id) | urlEncode }}" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ ('https://techstackpro.in/memes/#' + meme.id) | urlEncode }}" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="copy-link" data-copy="https://techstackpro.in/memes/#{{ meme.id }}">Copy link</button>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="small">All memes are original text created by TechStackPro Editorial. No copyrighted images, no real people — just everyday IT truth.</p>
+</div>
+<script>
+document.querySelectorAll(".copy-link").forEach(function(b){b.addEventListener("click",function(){var u=b.dataset.copy;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Copied!";setTimeout(function(){b.textContent="Copy link";},1600);});}});});
+</script>

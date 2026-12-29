@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="TechStackPro — Enterprise IT problems, solved step by step">
+  <rect width="1200" height="630" fill="#f4f4f1"/>
+  <rect width="1200" height="18" fill="#f5c518"/>
+  <g transform="translate(80 64) scale(1.75)">
+  <!-- Stacked Spark mark: three stacked layers (enterprise apps, data, workflows);
+       the top yellow layer shifts right and breaks upward into a 4-point AI spark.
+       Colours: green #14532d, mid green #69a97c, pale #d8e6cf, yellow #f5c518. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14532d"/>
+  <g stroke="#14532d" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M32 39 L52 47 L32 55 L12 47 Z" fill="#d8e6cf"/>
+    <path d="M32 28 L52 36 L32 44 L12 36 Z" fill="#69a97c"/>
+    <path d="M35 17 L53 25 L35 33 L15 25 Z" fill="#f5c518"/>
+  </g>
+  <path d="M48 3 L51.2 8.8 L57 12 L51.2 15.2 L48 21 L44.8 15.2 L39 12 L44.8 8.8 Z" fill="#f5c518"/>
+  </g>
+  <text x="224" y="138" font-family="Inter, Calibri, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="#14532d">TechStack</text>
+  <rect x="540" y="92" width="108" height="58" rx="10" fill="#f5c518"/>
+  <text x="562" y="134" font-family="Inter, Calibri, Arial, sans-serif" font-size="44" font-weight="800" fill="#1c1e1a">Pro</text>
+  <text x="80" y="330" font-family="Inter, Calibri, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#14532d">Enterprise IT problems,</text>
+  <text x="80" y="425" font-family="Inter, Calibri, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#1c1e1a">solved step by step.</text>
+  <rect x="80" y="465" width="220" height="10" fill="#f5c518"/>
+  <text x="80" y="545" font-family="Inter, Calibri, Arial, sans-serif" font-size="33" fill="#5c6058">AI · Enterprise CRM · Data &amp; Analytics · IT Support · Cybersecurity</text>
+</svg>

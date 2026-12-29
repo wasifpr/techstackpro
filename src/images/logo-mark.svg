@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TechStackPro">
+  <!-- Stacked Spark mark: three stacked layers (enterprise apps, data, workflows);
+       the top yellow layer shifts right and breaks upward into a 4-point AI spark.
+       Colours: green #14532d, mid green #69a97c, pale #d8e6cf, yellow #f5c518. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14532d"/>
+  <g stroke="#14532d" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M32 39 L52 47 L32 55 L12 47 Z" fill="#d8e6cf"/>
+    <path d="M32 28 L52 36 L32 44 L12 36 Z" fill="#69a97c"/>
+    <path d="M35 17 L53 25 L35 33 L15 25 Z" fill="#f5c518"/>
+  </g>
+  <path d="M48 3 L51.2 8.8 L57 12 L51.2 15.2 L48 21 L44.8 15.2 L39 12 L44.8 8.8 Z" fill="#f5c518"/>
+</svg>

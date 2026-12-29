@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" role="img" aria-label="A safe AI automation workflow">
+<!-- TechStackPro diagram: A safe AI automation workflow. Plain SVG boxes/arrows/text - edit labels freely. -->
+<rect width="880" height="250" fill="#fbfbf8"/>
+<rect width="880" height="8" fill="#f5c518"/>
+<text x="24" y="38" font-family="Inter, Calibri, Arial, sans-serif" font-size="21" font-weight="700" fill="#14532d">A safe AI automation workflow</text>
+<rect x="24" y="58" width="139" height="104" rx="6" fill="#e3ead9" stroke="#14532d" stroke-width="2"/>
+<circle cx="42" cy="76" r="11" fill="#14532d"/><text x="42" y="81" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<text x="94" y="106" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1e1a">Trigger</text>
+<text x="94" y="128" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" fill="#5c6058">email, form, ticket</text>
+<path d="M168 110.0 h22" stroke="#14532d" stroke-width="3"/><path d="M190 104.0 l10 6 -10 6z" fill="#14532d"/>
+<rect x="197" y="58" width="139" height="104" rx="6" fill="#eeeeea" stroke="#14532d" stroke-width="2"/>
+<circle cx="215" cy="76" r="11" fill="#14532d"/><text x="215" y="81" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<text x="267" y="106" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1e1a">AI step</text>
+<text x="267" y="128" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" fill="#5c6058">classify / extract</text>
+<path d="M341 110.0 h22" stroke="#14532d" stroke-width="3"/><path d="M363 104.0 l10 6 -10 6z" fill="#14532d"/>
+<rect x="370" y="58" width="139" height="104" rx="6" fill="#e3ead9" stroke="#14532d" stroke-width="2"/>
+<circle cx="388" cy="76" r="11" fill="#14532d"/><text x="388" y="81" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<text x="440" y="106" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1e1a">Check</text>
+<text x="440" y="128" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" fill="#5c6058">rules + confidence</text>
+<path d="M515 110.0 h22" stroke="#14532d" stroke-width="3"/><path d="M537 104.0 l10 6 -10 6z" fill="#14532d"/>
+<rect x="544" y="58" width="139" height="104" rx="6" fill="#eeeeea" stroke="#14532d" stroke-width="2"/>
+<circle cx="562" cy="76" r="11" fill="#14532d"/><text x="562" y="81" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<text x="613" y="106" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1e1a">Action</text>
+<text x="613" y="128" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" fill="#5c6058">update CRM / reply</text>
+<path d="M688 110.0 h22" stroke="#14532d" stroke-width="3"/><path d="M710 104.0 l10 6 -10 6z" fill="#14532d"/>
+<rect x="717" y="58" width="139" height="104" rx="6" fill="#f5c518" stroke="#14532d" stroke-width="2"/>
+<circle cx="735" cy="76" r="11" fill="#14532d"/><text x="735" y="81" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">5</text>
+<text x="786" y="106" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1e1a">Human review</text>
+<text x="786" y="128" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="13" fill="#5c6058">exceptions only</text>
+<rect x="24" y="180" width="832" height="34" fill="#fdf3c4"/><text x="440.0" y="202" text-anchor="middle" font-family="Inter, Calibri, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1c1e1a">Keep a human override and an audit trail on every automated action.</text>
+</svg>

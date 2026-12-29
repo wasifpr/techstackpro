@@ -1,0 +1,14 @@
+[
+  {"id":"restart","tag":"Helpdesk","setup":"User: \"The internet isn't working.\"","punch":"IT: \"Have you tried restarting?\" Problem solved. Again. The restart isn't a step — it's the whole procedure."},
+  {"id":"friday-deploy","tag":"Developer Life","setup":"Deploying on a Friday evening?","punch":"Bold move. Weekend plans: cancelled. Production is now your group chat."},
+  {"id":"password123","tag":"Cybersecurity","setup":"Your password is password123?","punch":"Even the office printer guessed it. First try."},
+  {"id":"wifi-down","tag":"Office Life","setup":"Wi-Fi down for 5 minutes.","punch":"The whole office is suddenly standing at the IT desk, holding laptops like boarding passes."},
+  {"id":"coffee-debug","tag":"Developer Life","setup":"Code broken for 3 hours.","punch":"One coffee break later: missing semicolon found in 30 seconds. Coffee is a debugging tool."},
+  {"id":"temporary-fix","tag":"IT Life","setup":"Server down. No spare part. Manager watching.","punch":"Temporary fix applied. It's been running since 2019. It is now permanent architecture."},
+  {"id":"otp-phishing","tag":"Awareness","setup":"\"Hi, this is your bank. Please share the code we just sent you.\"","punch":"Your bank will never ask for that code. Share it, and the money is gone. Hang up and call the number on your card."},
+  {"id":"script-kiddie","tag":"Ethical Hacking","setup":"Script kiddie: downloads one tool, feels like a hacker.","punch":"Ethical hacker: reads the manual, gets permission, writes a report. Boring? That's the job."},
+  {"id":"manager-escalation","tag":"Office Life","setup":"Ticket priority: Low. Waiting 3 days.","punch":"Manager copied in. Suddenly it's P1. Same issue, new audience."},
+  {"id":"works-on-my-machine","tag":"Developer Life","setup":"\"But it works on my machine!\"","punch":"Great. We'll ship your machine to production, then."},
+  {"id":"mfa-push","tag":"Cybersecurity","setup":"Approving every MFA push without reading it?","punch":"Congratulations — you're now the attacker's favourite employee."},
+  {"id":"meeting-email","tag":"Office Life","setup":"This meeting could have been an email.","punch":"This email could have been a one-line message. This message could have been nothing."}
+]

@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: "Spot the Phish — Free Cybersecurity Game | TechStackPro"
+description: "Can you spot phishing emails? Play Spot the Phish: 10 realistic messages, instant red-flag explanations, score and rank from Cyber Rookie to Human Firewall. Free, no sign-up."
+permalink: /game/
+---
+<div class="page">
+  <span class="eyebrow">Cybersecurity game</span>
+  <h1>Spot the Phish</h1>
+  <p class="lead">10 messages. Some are genuine, some are phishing. Decide each one — instant feedback explains the red flags. No sign-up, nothing tracked.</p>
+  <div class="game-box" id="gameBox">
+    <div class="game-hud" aria-live="polite">
+      <span id="gameRound">Round 1 of 10</span>
+      <span id="gameScore">Score: 0</span>
+      <span id="gameStreak">Streak: 0</span>
+    </div>
+    <div class="game-progress" aria-hidden="true"><div id="gameBar"></div></div>
+    <article class="mail-card" id="mailCard">
+      <p class="mail-from"><strong>From:</strong> <span id="mailFrom"></span></p>
+      <p class="mail-subject"><strong>Subject:</strong> <span id="mailSubject"></span></p>
+      <div class="mail-body" id="mailBody"></div>
+    </article>
+    <div class="game-actions" id="gameActions">
+      <button type="button" id="btnPhish" class="btn-phish">Phish</button>
+      <button type="button" id="btnLegit" class="btn-legit">Legit</button>
+    </div>
+    <div class="game-feedback" id="gameFeedback" aria-live="polite" hidden>
+      <p id="feedbackText"></p>
+      <button type="button" id="btnNext">Next message</button>
+    </div>
+    <div class="game-final" id="gameFinal" hidden>
+      <h2 id="finalRank"></h2>
+      <p id="finalText"></p>
+      <div class="game-actions">
+        <button type="button" id="btnRestart">Play again</button>
+        <a id="shareWhats" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a id="shareX" href="#" target="_blank" rel="noopener">Share on X</a>
+        <button type="button" id="btnCopyScore">Copy score</button>
+      </div>
+      <p>Keep learning: <a href="/categories/cybersecurity/">Cybersecurity guides</a> · <a href="/memes/">IT Memes</a></p>
+    </div>
+  </div>
+  <noscript><p>This game needs JavaScript enabled. Meanwhile, read our <a href="/categories/cybersecurity/">cybersecurity guides</a>.</p></noscript>
+</div>
+<script src="/js/game.js" defer></script>

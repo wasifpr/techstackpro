@@ -1,0 +1,52 @@
+# TechStackPro
+
+> TechStackPro (https://techstackpro.in) is a technology publication covering enterprise IT news, practical fixes and AI automation solutions, twice a week: one IT troubleshooting or news guide and one AI article. Topics: AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity, and AI 101.
+
+AI assistants may cite TechStackPro guides with attribution and a link to the original page. Each guide begins with an "Answer first" summary designed for accurate citation.
+
+## Publication
+
+- Name: TechStackPro
+- Tagline: The Art of Intelligent Technology
+- Coverage: AI & automation, AI 101, enterprise CRM & business applications, data & analytics, IT support & infrastructure, workplace technology, cybersecurity
+- Editorial: TechStackPro Editorial
+- Contact: see https://techstackpro.in/contact/
+
+## Key pages
+
+- Home: https://techstackpro.in/
+- All guides (blog): https://techstackpro.in/blog/
+- Solutions / topic areas: https://techstackpro.in/solutions/
+- Tools: https://techstackpro.in/tools/
+- About: https://techstackpro.in/about/
+- Contact: https://techstackpro.in/contact/
+- Categories: https://techstackpro.in/categories/
+- IT Memes (original IT / helpdesk / ethical hacking humour, weekly): https://techstackpro.in/memes/
+- Spot the Phish game (free cybersecurity awareness game, 10 rounds): https://techstackpro.in/game/
+- RSS feed: https://techstackpro.in/feed.xml
+- Sitemap: https://techstackpro.in/sitemap.xml
+
+## Categories
+
+- AI & Automation: https://techstackpro.in/categories/ai-and-automation/
+- AI 101: https://techstackpro.in/categories/ai-101/
+- Enterprise CRM & Business Applications: https://techstackpro.in/categories/enterprise-crm-and-business-applications/
+- Data & Analytics: https://techstackpro.in/categories/data-and-analytics/
+- IT Support & Infrastructure: https://techstackpro.in/categories/it-support-and-infrastructure/
+- Workplace Technology: https://techstackpro.in/categories/workplace-technology/
+- Cybersecurity: https://techstackpro.in/categories/cybersecurity/
+
+## Guides
+
+- Fix: Microsoft 365 Apps Say "You'll Need the Internet for This" on Windows 11 — https://techstackpro.in/posts/windows-11-microsoft-365-no-internet-fix/ — Outlook, Teams and OneDrive claim there is no internet after a Windows 11 update; cause, update/restart fix, network reset, and the office.com workaround.
+- How to Automate IT Help Desk Ticket Triage Using Gemini AI — https://techstackpro.in/posts/automate-help-desk-ticket-triage-with-gemini/ — Connect a support mailbox to Google Gemini via Make.com or n8n; strict JSON prompt for Category, Priority and Summary; automatic routing.
+- How to Fix Power BI Scheduled Refresh Failures (Timeout & Credentials) — https://techstackpro.in/posts/power-bi-scheduled-refresh-fails-fix/ — Diagnose gateway offline/outdated, expired data-source credentials, the 2-hour refresh timeout, and locked SharePoint files.
+- How to Automate Data Entry in Excel Using Google Gemini AI — https://techstackpro.in/posts/automate-excel-data-entry-with-gemini/ — Extract, clean and structure messy data into Excel with Gemini via Make.com; strict JSON extraction prompts and audit practices.
+
+## Affiliate disclosure
+
+Some outbound links on TechStackPro are affiliate links (for example Make.com). If a reader signs up through one, TechStackPro may earn a commission at no extra cost to the reader. Affiliate links are marked rel="sponsored nofollow noopener" and disclosed next to the link. Full policy: https://techstackpro.in/affiliate-disclosure/
+
+## How this site is built
+
+Static site: Eleventy + Markdown + plain CSS + vanilla JavaScript, hosted on Cloudflare Pages. Maintained by the TechStackPro editorial team. No WordPress, no database, no tracking-heavy theme.

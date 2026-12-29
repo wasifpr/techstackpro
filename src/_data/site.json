@@ -1,0 +1,38 @@
+{
+  "name": "TechStackPro",
+  "url": "https://techstackpro.in",
+  "title": "TechStackPro \u2014 The Art of Intelligent Technology",
+  "description": "Technology news, step-by-step fixes and solutions \u2014 AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity guides for modern teams.",
+  "author": "TechStackPro Editorial",
+  "email": "hello@techstackpro.in",
+  "categories": [
+    "AI & Automation",
+    "AI 101",
+    "Enterprise CRM & Business Applications",
+    "Data & Analytics",
+    "IT Support & Infrastructure",
+    "Workplace Technology",
+    "Cybersecurity"
+  ],
+  "makeAffiliate": "https://www.make.com/en/register?pc=atechstackpro",
+  "knowsAbout": [
+    "Artificial intelligence",
+    "AI automation",
+    "Enterprise CRM",
+    "Business applications",
+    "Data & analytics",
+    "Information technology",
+    "IT support & infrastructure",
+    "Workplace technology",
+    "Cybersecurity",
+    "Microsoft Dynamics 365",
+    "SAP",
+    "Zoho CRM",
+    "Microsoft 365",
+    "Power BI",
+    "SQL Server",
+    "n8n",
+    "Python",
+    "LLM APIs"
+  ]
+}

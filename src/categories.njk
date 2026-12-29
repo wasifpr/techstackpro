@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Categories | TechStackPro
+description: Browse TechStackPro guides by broad topic — AI, enterprise CRM and business applications, data & analytics, IT support, workplace technology and cybersecurity, and AI 101.
+permalink: /categories/
+---
+<div class="page" style="max-width:100%">
+  <h1>Categories</h1>
+  <div class="grid">
+    {% for cat in site.categories %}
+    <article class="card">
+      <img class="cat-icon" src="/images/{{ cat | categoryIcon }}" alt="" aria-hidden="true" width="52" height="52" loading="lazy">
+      <h3><a href="/categories/{{ cat | slugify }}/">{{ cat }}</a></h3>
+      <p>News, guides and solutions.</p>
+    </article>
+    {% endfor %}
+    <article class="card">
+      <img class="cat-icon" src="/images/icon-tools-fun.svg" alt="" aria-hidden="true" width="52" height="52" loading="lazy">
+      <h3><a href="/tools/">Tools, Memes &amp; Game</a></h3>
+      <p>Tools we use, IT memes and the Spot the Phish game.</p>
+    </article>
+  </div>
+</div>
