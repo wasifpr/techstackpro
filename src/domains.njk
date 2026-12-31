@@ -1,0 +1,34 @@
+---
+layout: base.njk
+title: Domain Search — Check Availability &amp; Done-for-You Setup | TechStackPro
+description: Search domain availability, see indicative prices, and get done-for-you domain, hosting, email and website setup help from TechStackPro.
+permalink: /domains/
+---
+<div class="page wide">
+  <span class="eyebrow">Domains</span>
+  <h1>Find your domain name</h1>
+  <p>Type the name you want. Availability and the live price are checked on WBeen, the registrar — registration happens there, in your own account, so the domain is fully yours.</p>
+  <div class="callout callout-note">
+    <label for="domainInput"><strong>Domain name</strong></label><br>
+    <input id="domainInput" type="text" placeholder="yourbusiness.com" autocomplete="off" style="width:100%;max-width:480px;padding:12px;font-size:1rem;margin:8px 0">
+    <p><a id="domainCheck" href="https://wbeen.com/manage/cart.php?a=add&amp;domain=register&amp;query=example.com" rel="noopener" target="_blank"><strong>Check availability on WBeen →</strong></a></p>
+    <p class="small">No checkout on this site — you pay the registrar directly.</p>
+  </div>
+  <h2>Indicative prices</h2>
+  <p>First-year prices below are indicative — check the live price before buying. Renewal prices differ and are usually higher, so always compare the renewal rate, not just year one.</p>
+  <div class="tool-grid"><article class="card tool-card"><h3>.com</h3><p><strong>₹899/yr</strong> indicative — check live price. Renewal prices differ.</p></article><article class="card tool-card"><h3>.in</h3><p><strong>₹549/yr</strong> indicative — check live price. Renewal prices differ.</p></article><article class="card tool-card"><h3>.net</h3><p><strong>₹1,099/yr</strong> indicative — check live price. Renewal prices differ.</p></article><article class="card tool-card"><h3>.org</h3><p><strong>₹999/yr</strong> indicative — check live price. Renewal prices differ.</p></article><article class="card tool-card"><h3>.online</h3><p><strong>₹349/yr</strong> indicative — check live price. Renewal prices differ.</p></article><article class="card tool-card"><h3>.site</h3><p><strong>₹399/yr</strong> indicative — check live price. Renewal prices differ.</p></article></div>
+  <h2>Want it done for you?</h2>
+  <p>Domain, hosting, business email and website setup — configured properly (DNS, HTTPS, SPF/DKIM for email) with accounts in your name and a written quote before any work starts.</p>
+  <p><a id="domainLead" href="mailto:hello@techstackpro.in?subject=Domain%20setup%20help"><strong>Email us for a setup quote →</strong></a></p>
+  <h2>Hosting</h2>
+  <p>Need hosting to go with your domain? <a href="https://wbeen.com/manage/aff.php?aff=97" rel="sponsored nofollow noopener" target="_blank"><strong>See WBeen hosting plans →</strong></a></p>
+</div>
+
+<script>
+(function(){
+ var input=document.getElementById('domainInput'),check=document.getElementById('domainCheck'),lead=document.getElementById('domainLead');
+ function clean(){var v=(input.value||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#\s]/)[0].replace(/[^a-z0-9.-]/g,'').replace(/^-+|-+$/g,'');if(v&&v.indexOf('.')===-1)v+='.com';return v;}
+ function update(){var d=clean();check.href='https://wbeen.com/manage/cart.php?a=add&domain=register&query='+encodeURIComponent(d||'example.com');lead.href='mailto:hello@techstackpro.in?subject='+encodeURIComponent('Domain setup help: '+(d||''))+'&body='+encodeURIComponent('Hi TechStackPro team,\n\nI am interested in this domain: '+(d||'(not searched yet)')+'\nPlease quote done-for-you domain, hosting, email and website setup.\n\nThanks');}
+ input.addEventListener('input',update);update();
+})();
+</script>
