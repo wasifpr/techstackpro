@@ -1,0 +1,73 @@
+# Sveltia CMS config — TechStackPro (techstackpro.in)
+# Login: https://techstackpro.in/admin/ -> "Sign in with Token"
+# Token: GitHub fine-grained PAT, repo wasifpr/techstackpro only,
+#        Contents: Read and write. Never share or commit the token.
+# Publishing commits to main; Cloudflare Pages (techstackpro-git) auto-deploys.
+backend:
+  name: github
+  repo: wasifpr/techstackpro
+  branch: main
+
+media_folder: "src/images"
+public_folder: "/images"
+
+collections:
+  - name: posts
+    label: "Posts"
+    label_singular: "Post"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{date}} — {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Layout (do not change)", name: layout, widget: hidden, default: "post.njk" }
+      - { label: "Title", name: title, widget: string }
+      - { label: "Description (Google snippet, ~155 chars)", name: description, widget: text }
+      - label: "Category"
+        name: category
+        widget: select
+        options:
+          - "AI & Automation"
+          - "AI 101"
+          - "Enterprise CRM & Business Applications"
+          - "Data & Analytics"
+          - "IT Support & Infrastructure"
+          - "Workplace Technology"
+          - "Cybersecurity"
+      - { label: "Publish date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Reading time (e.g. 5 min read)", name: readingTime, widget: string, required: false }
+      - { label: "Updated date", name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Answer first (2-3 sentences, quoted by Google/AI search)", name: answer, widget: text, required: false }
+      - label: "How-to steps (optional, becomes HowTo schema)"
+        name: howto
+        widget: list
+        required: false
+        fields:
+          - { label: "Step name", name: name, widget: string }
+          - { label: "Step text", name: text, widget: text }
+      - label: "FAQ (optional, becomes FAQ schema)"
+        name: faq
+        widget: list
+        required: false
+        fields:
+          - { label: "Question", name: q, widget: string }
+          - { label: "Answer", name: a, widget: text }
+      - { label: "Body (Markdown)", name: body, widget: markdown }
+
+  - name: settings
+    label: "Site settings"
+    files:
+      - label: "site.json (name, title, description, email)"
+        name: site
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Site name", name: name, widget: string }
+          - { label: "Site URL", name: url, widget: string }
+          - { label: "Title tag", name: title, widget: string }
+          - { label: "Meta description", name: description, widget: text }
+          - { label: "Author", name: author, widget: string }
+          - { label: "Public email", name: email, widget: string }
+          - { label: "Categories", name: categories, widget: list, field: { label: "Category", name: category, widget: string } }
+          - { label: "Make.com affiliate link", name: makeAffiliate, widget: string, required: false }
+          - { label: "Knows about (schema topics)", name: knowsAbout, widget: list, required: false, field: { label: "Topic", name: topic, widget: string } }

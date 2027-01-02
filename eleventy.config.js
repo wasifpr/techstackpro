@@ -3,6 +3,7 @@
 export default function (eleventyConfig) {
   // Copy static files to the output exactly as they are
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/admin"); // Sveltia CMS -> /admin/
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images"); // SVG icons/diagrams -> /images/
   eleventyConfig.addPassthroughCopy("src/fonts"); // self-hosted Inter -> /fonts/
